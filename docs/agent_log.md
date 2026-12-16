@@ -42,3 +42,47 @@ see review comment in PR #3 – [tests rerun by reviewer: yes/no, result; CSV ke
 Lessons learned
 "Accept edits" only covers file edits: 9 command approvals interrupted level 3. Next time: fixed allow/deny rules in .claude/settings.json instead of single clicks.
 The agent asked about the city boundary instead of deciding itself: good, but we should give such facts in the issue upfront.
+
+## Issue 2: Load and check the weather hours
+
+- **Date:** 16.12.2026
+- **Task given by:** Simon | **Reviewed by:** Daniel
+- **Tool:** Claude Desktop app, Code tab, new session, Opus 5.5, rules from `.claude/settings.json` (PR #4)
+- **Prompt:** hand-off prompt from our guide (step 8) for issue #2, now with "from main"
+- **Agent plan:** read issue and existing code, create branch issue-2 from main, write code, write and run tests, commit + push + open PR
+
+### What happened (in order)
+
+1. Prompt sent, agent shows its 5-step plan.
+2. Approval: read the existing loader, tests, requirements and agent log, plus `git fetch` -> allowed (`git fetch` was not in our rules)
+3. Agent notes that no new packages are needed.
+4. Approval: switch to main, `git pull`, create branch `issue-2`, checksum of the raw Excel, look at the Weather_Hours sheet -> allowed (`git pull` was not in our rules; the session had been started on the branch claude-settings, the agent switched to main itself)
+5. Agent writes src/load_weather.py and tests/test_load_weather.py (no prompt), runs pytest: 24 tests passed (16 new + 8 from issue 1)
+6. Agent commits, pushes and opens PR #5 without any further prompt.
+7. Agent reports: PR open, tests passed, lists what it could not check.
+
+**Count:** 2 command approvals, 0 questions. Interventions: none. Issue 1 for comparison: 9 approvals + 2 questions.
+
+### Result
+- PR #5, branch `issue-2`, "Swarmia level 3" and "not merged by the agent" in the PR text
+- 3 new files: `src/load_weather.py`, `tests/test_load_weather.py`, `data/clean/weather_hours.csv` (48 rows, sum 91,857 hours)
+- Empty row and Total row skipped as the issue asked; the Total row is used as an extra check
+- No new packages; `data/raw/` unchanged (checksum before and after)
+
+### Not checked by the agent (from the PR)
+- 91,857 only compared with our own number and the Total row, not with the original GeoSphere data
+- how hours were assigned to weather, season and time of day, and whether they cover all of 2013-2025
+- some Snow/ice/other cells have 0 hours; the later risk rate (accidents / hours) would divide by zero there
+- no test joins the weather table with the accident table yet; no CI
+
+### Review (step 9)
+see review in PR #5 – [result, corrections if any]
+
+### Decisions we kept
+- rules in `.claude/settings.json` were written and reviewed by us before the run
+- what to do with 0-hour cells in the risk rate: open, to be decided by us before the map
+
+### Lessons learned
+- With written rules, approvals went from 9 to 2, and the agent came back only with the PR: much closer to level 3.
+- `git fetch` and `git pull` were missing in our rules; we did not add them during the run, so the agent asked.
+- Precise facts in the issue (empty row, Total row) meant no questions from the agent.
