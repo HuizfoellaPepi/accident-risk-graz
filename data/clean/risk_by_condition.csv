@@ -1,0 +1,49 @@
+weather,season,time_of_day,accidents,hours,risk_per_1000_hours,risk_label
+No precipitation,Winter,Night 22-6,245,7161,34.21,34.21
+No precipitation,Winter,Morning 6-10,741,3567,207.74,207.74
+No precipitation,Winter,Day 10-16,1478,5402,273.6,273.60
+No precipitation,Winter,Evening 16-22,1087,5363,202.69,202.69
+No precipitation,Spring,Night 22-6,277,7317,37.86,37.86
+No precipitation,Spring,Morning 6-10,996,3736,266.6,266.60
+No precipitation,Spring,Day 10-16,2095,5584,375.18,375.18
+No precipitation,Spring,Evening 16-22,1553,5450,284.95,284.95
+No precipitation,Summer,Night 22-6,376,6931,54.25,54.25
+No precipitation,Summer,Morning 6-10,1120,3554,315.14,315.14
+No precipitation,Summer,Day 10-16,2324,5343,434.96,434.96
+No precipitation,Summer,Evening 16-22,1840,5056,363.92,363.92
+No precipitation,Autumn,Night 22-6,295,6554,45.01,45.01
+No precipitation,Autumn,Morning 6-10,1061,3277,323.77,323.77
+No precipitation,Autumn,Day 10-16,2196,4967,442.12,442.12
+No precipitation,Autumn,Evening 16-22,1674,4939,338.94,338.94
+Rain,Winter,Night 22-6,28,313,89.46,89.46
+Rain,Winter,Morning 6-10,70,149,469.8,469.80
+Rain,Winter,Day 10-16,66,235,280.85,280.85
+Rain,Winter,Evening 16-22,86,261,329.5,329.50
+Rain,Spring,Night 22-6,35,683,51.24,51.24
+Rain,Spring,Morning 6-10,66,271,243.54,243.54
+Rain,Spring,Day 10-16,164,444,369.37,369.37
+Rain,Spring,Evening 16-22,167,565,295.58,295.58
+Rain,Summer,Night 22-6,47,659,71.32,71.32
+Rain,Summer,Morning 6-10,71,238,298.32,298.32
+Rain,Summer,Day 10-16,141,345,408.7,408.70
+Rain,Summer,Evening 16-22,219,632,346.52,346.52
+Rain,Autumn,Night 22-6,70,713,98.18,98.18
+Rain,Autumn,Morning 6-10,151,343,440.23,440.23
+Rain,Autumn,Day 10-16,189,491,384.93,384.93
+Rain,Autumn,Evening 16-22,261,521,500.96,500.96
+Snow/ice/other,Winter,Night 22-6,22,213,103.29,103.29
+Snow/ice/other,Winter,Morning 6-10,58,128,453.12,453.12
+Snow/ice/other,Winter,Day 10-16,39,129,302.33,302.33
+Snow/ice/other,Winter,Evening 16-22,51,142,359.15,359.15
+Snow/ice/other,Spring,Night 22-6,4,53,75.47,75.47
+Snow/ice/other,Spring,Morning 6-10,7,25,,not enough data
+Snow/ice/other,Spring,Day 10-16,15,21,,not enough data
+Snow/ice/other,Spring,Evening 16-22,23,37,,not enough data
+Snow/ice/other,Summer,Night 22-6,0,0,,not enough data
+Snow/ice/other,Summer,Morning 6-10,1,0,,not enough data
+Snow/ice/other,Summer,Day 10-16,6,0,,not enough data
+Snow/ice/other,Summer,Evening 16-22,7,0,,not enough data
+Snow/ice/other,Autumn,Night 22-6,12,23,,not enough data
+Snow/ice/other,Autumn,Morning 6-10,23,20,,not enough data
+Snow/ice/other,Autumn,Day 10-16,7,2,,not enough data
+Snow/ice/other,Autumn,Evening 16-22,16,0,,not enough data
