@@ -78,6 +78,9 @@ The agent asked about the city boundary instead of deciding itself: good, but we
 ### Review (step 9)
 see review in PR #5 – [result, corrections if any]
 
+### Problems and corrections
+- The reviewer (Daniel) requested changes because the PR description said four cells had 0 hours instead of five; the agent corrected the description, and no code changed.
+
 ### Decisions we kept
 - rules in `.claude/settings.json` were written and reviewed by us before the run
 - what to do with 0-hour cells in the risk rate: open, to be decided by us before the map
