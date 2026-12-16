@@ -1,0 +1,49 @@
+weather,season,time_of_day,hours
+No precipitation,Winter,Night 22-6,7161
+No precipitation,Winter,Morning 6-10,3567
+No precipitation,Winter,Day 10-16,5402
+No precipitation,Winter,Evening 16-22,5363
+No precipitation,Spring,Night 22-6,7317
+No precipitation,Spring,Morning 6-10,3736
+No precipitation,Spring,Day 10-16,5584
+No precipitation,Spring,Evening 16-22,5450
+No precipitation,Summer,Night 22-6,6931
+No precipitation,Summer,Morning 6-10,3554
+No precipitation,Summer,Day 10-16,5343
+No precipitation,Summer,Evening 16-22,5056
+No precipitation,Autumn,Night 22-6,6554
+No precipitation,Autumn,Morning 6-10,3277
+No precipitation,Autumn,Day 10-16,4967
+No precipitation,Autumn,Evening 16-22,4939
+Rain,Winter,Night 22-6,313
+Rain,Winter,Morning 6-10,149
+Rain,Winter,Day 10-16,235
+Rain,Winter,Evening 16-22,261
+Rain,Spring,Night 22-6,683
+Rain,Spring,Morning 6-10,271
+Rain,Spring,Day 10-16,444
+Rain,Spring,Evening 16-22,565
+Rain,Summer,Night 22-6,659
+Rain,Summer,Morning 6-10,238
+Rain,Summer,Day 10-16,345
+Rain,Summer,Evening 16-22,632
+Rain,Autumn,Night 22-6,713
+Rain,Autumn,Morning 6-10,343
+Rain,Autumn,Day 10-16,491
+Rain,Autumn,Evening 16-22,521
+Snow/ice/other,Winter,Night 22-6,213
+Snow/ice/other,Winter,Morning 6-10,128
+Snow/ice/other,Winter,Day 10-16,129
+Snow/ice/other,Winter,Evening 16-22,142
+Snow/ice/other,Spring,Night 22-6,53
+Snow/ice/other,Spring,Morning 6-10,25
+Snow/ice/other,Spring,Day 10-16,21
+Snow/ice/other,Spring,Evening 16-22,37
+Snow/ice/other,Summer,Night 22-6,0
+Snow/ice/other,Summer,Morning 6-10,0
+Snow/ice/other,Summer,Day 10-16,0
+Snow/ice/other,Summer,Evening 16-22,0
+Snow/ice/other,Autumn,Night 22-6,23
+Snow/ice/other,Autumn,Morning 6-10,20
+Snow/ice/other,Autumn,Day 10-16,2
+Snow/ice/other,Autumn,Evening 16-22,0
