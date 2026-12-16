@@ -89,3 +89,54 @@ see review in PR #5 – [result, corrections if any]
 - With written rules, approvals went from 9 to 2, and the agent came back only with the PR: much closer to level 3.
 - `git fetch` and `git pull` were missing in our rules; we did not add them during the run, so the agent asked.
 - Precise facts in the issue (empty row, Total row) meant no questions from the agent.
+
+## Issue 6: Decide how to handle conditions with 0 weather hours
+
+- **Date:** 16.12.2026
+- **Task given by:** Simon | **Reviewed by:** Daniel
+- **Tool:** Claude Desktop app, Code tab, local session, Opus 5.5, rules from `.claude/settings.json`
+- **Prompt:** hand-off prompt from our guide (step 8) for issue #6, with "follow CLAUDE.md and the team decision in the issue comments"
+- **Agent plan:** read issue and existing code, create branch issue-6 from main, write code, write and run test, commit + push + open PR
+
+### What happened (in order)
+
+1. Prompt sent, agent shows its 5-step plan.
+2. Agent reads issue #6: 0 comments, so no team decision yet. The issue text says "The team decides first. Do not give this to Claude before the decision!"
+3. **Agent stops before creating the branch** because the team decision was missing in the issue. It asks which option the team chose. No branch, no code.
+4. We answer "Decision is posted now". Agent checks again (`gh issue view` and the GitHub API): still 0 comments, issue not updated since it was created (17:31 UTC). Agent stops a second time and asks where the decision is.
+5. We answer "Check again now". Agent finds Daniel's comment (17:56 UTC): option A, conditions with fewer than 50 weather hours show "not enough data" instead of a rate, the accident count is still shown.
+6. Agent states its plan, reads the existing loaders, tests and agent log. `python` is not on the Mac, so it uses `.venv/bin/python`.
+7. Agent pulls main, creates branch `issue-6`, explores the clean data and sees that more conditions than the five 0-hour ones are below 50 hours.
+8. Agent writes `src/risk_rate.py` and `tests/test_risk_rate.py` (no prompt), runs pytest: 39 tests passed (15 new + 24 from issues 1 and 2). Raw Excel checksum the same before and after.
+9. Agent commits, pushes and opens PR #7.
+10. Agent reports: PR open, tests passed, lists what it could not check.
+
+**Count:** [command approvals: to fill in by us], 2 stops with a question because the decision was missing. Interventions: none.
+
+### Result
+- PR #7, branch `issue-6`, "Swarmia level 3" and "not merged by the agent" in the PR text
+- 3 new files: `src/risk_rate.py`, `tests/test_risk_rate.py`, `data/clean/risk_by_condition.csv` (48 rows: accidents, hours, rate per 1,000 hours, label)
+- **11 of 48 conditions (117 accidents) show "not enough data"**, all Snow/ice/other: the five 0-hour conditions from the issue (30 accidents) plus 6 conditions with 2 to 37 hours (87 accidents)
+- Rate only computed where hours >= 50, so no division by zero; checks for 21,480 accidents and 91,857 hours after the join
+- No new packages; `data/raw/` unchanged (checksum before and after)
+
+### Not checked by the agent (from the PR)
+- whether 50 hours is a sound threshold; rates just above 50 hours are still very uncertain
+- whether "Snow/ice/other" means the same in both sources (road surface in the accident data vs. precipitation at the station?), e.g. Autumn Day: 7 accidents but only 2 hours
+- rates per 80 m cell: this step works per condition for the whole city only, nothing for the map yet
+- how the map shows "not enough data"; no traffic volume; no CI
+
+### Review (step 9)
+see review in PR #7 – [result, corrections if any]
+
+### Problems and corrections
+- The prompt was sent before the decision was in the issue. When we said "Decision is posted now", the comment was not on the issue yet; the agent checked and stopped again instead of guessing.
+
+### Decisions we kept
+- how to handle conditions with few weather hours: option A with a threshold of 50 hours (team decision, comment by Daniel in issue #6)
+- merge: only the reviewer
+
+### Lessons learned
+- The agent stopped twice instead of choosing an option itself: the line "The team decides first" in the issue and "follow the team decision" in the prompt worked as intended.
+- Post the decision in the issue before sending the prompt; this would have saved two rounds.
+- The issue listed only the five 0-hour conditions; the 50-hour rule affects 11. Check what a threshold does to the data before deciding.
