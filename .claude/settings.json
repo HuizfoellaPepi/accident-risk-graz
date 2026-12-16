@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(gh issue view *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push -u origin issue-*)",
+      "Bash(git push origin issue-*)",
+      "Bash(python3 -m venv .venv)",
+      "Bash(python3 *)",
+      "Bash(.venv/bin/python *)",
+      "Bash(shasum *)"
+    ],
+    "ask": [
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(python3 -m pip install *)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/python -m pip install *)"
+    ],
+    "deny": [
+      "Edit(/data/raw/**)",
+      "Bash(gh pr merge *)",
+      "Bash(git push origin main *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  }
+}
