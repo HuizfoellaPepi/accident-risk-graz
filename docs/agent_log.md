@@ -93,7 +93,7 @@ see review in PR #5 – [result, corrections if any]
 ## Issue 6: Decide how to handle conditions with 0 weather hours
 
 - **Date:** 16.12.2026
-- **Task given by:** Simon | **Reviewed by:** Daniel
+- **Task given by:** Simon | **Reviewed by:** Laura
 - **Tool:** Claude Desktop app, Code tab, local session, Opus 5.5, rules from `.claude/settings.json`
 - **Prompt:** hand-off prompt from our guide (step 8) for issue #6, with "follow CLAUDE.md and the team decision in the issue comments"
 - **Agent plan:** read issue and existing code, create branch issue-6 from main, write code, write and run test, commit + push + open PR
