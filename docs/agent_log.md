@@ -140,3 +140,55 @@ see review in PR #7 – [result, corrections if any]
 - The agent stopped twice instead of choosing an option itself: the line "The team decides first" in the issue and "follow the team decision" in the prompt worked as intended.
 - Post the decision in the issue before sending the prompt; this would have saved two rounds.
 - The issue listed only the five 0-hour conditions; the 50-hour rule affects 11. Check what a threshold does to the data before deciding.
+
+## Issue 8: Show accidents on a first map of Graz
+
+- **Date:** 17.12.2026
+- **Task given by:** Simon | **Reviewed by:** Daniel
+- **Tool:** Claude Desktop app, Code tab, local session, Opus 5.5, rules from `.claude/settings.json`
+- **Prompt:** hand-off prompt from our guide (step 8) for issue #8, with "follow CLAUDE.md, state your plan" and "mention Swarmia level 3 in the PR"
+- **Agent plan:** read issue and existing code, create branch issue-8 from main, write code, write and run test, commit + push + open PR
+
+### What happened (in order)
+
+1. Prompt sent, agent reads issue #8, the existing loaders, tests, `.claude/settings.json` and the agent log.
+2. Agent checks the `.venv`: no map package installed (only pandas, openpyxl, pytest). It looks at the clean data: 4,321 cells of 80 m, each with exactly one coordinate.
+3. Agent states its 4-step plan (branch, map script that sums accidents per cell and checks 21,480, test, PR).
+4. **Agent asks before adding a new package** (CLAUDE.md rule 5): "No new package" (plain HTML that loads Leaflet + Leaflet.heat from a CDN) or "Add folium". **We chose "No new package".**
+5. Agent pulls main, creates branch `issue-8`, takes the checksum of the raw Excel.
+6. Agent writes `src/accident_map.py` and `tests/test_accident_map.py` (no prompt), runs pytest: 51 tests passed (12 new + 39 from issues 1, 2 and 6). Generates `output/accident_map.html`. Raw Excel checksum the same before and after.
+7. Agent opens the map in its built-in preview browser: blank page, because the preview has no internet and Leaflet could not load from the CDN.
+8. Agent adds a short "The map could not load, it needs internet" message instead of a blank page, regenerates the map, runs pytest again (51 passed) and checks in the preview that the message shows.
+9. Agent commits, pushes and opens PR #9.
+10. Agent reports: PR open, tests passed, lists what it could not check.
+
+**Count:** [command approvals: to fill in by us], 1 question dialog with 1 question (new package). Interventions: none.
+
+### Result
+- PR #9, branch `issue-8`, "Swarmia level 3" and "not merged by the agent" in the PR text
+- 3 new files: `src/accident_map.py`, `tests/test_accident_map.py`, `output/accident_map.html` (about 105 KB, 4,321 heatmap points, one per 80 m cell, weighted by its accidents: 1 to 73)
+- Check before writing: heatmap weights add up to 21,480, no missing coordinates, no empty cells; otherwise no file is written
+- The test reads the points back from the HTML and checks the sum of 21,480, 4,321 cells, all points inside the Graz bounding box, busiest cell 73
+- No new packages, `requirements.txt` unchanged; `data/raw/` unchanged (checksum before and after)
+
+### Not checked by the agent (from the PR)
+- how the map looks in a real browser: the agent's preview had no internet, it only saw the "could not load" message
+- heatmap settings (full colour at 15 accidents, radius 12, blur 15) are a first guess, not tuned on screen
+- the map depends on unpkg.com and OpenStreetMap being online; the CDN scripts have pinned versions but no integrity hash (SRI)
+- the map shows accident counts, not risk: no traffic volume, the rate from issue 6 is not on the map yet
+- cells are drawn at their centre point, not as 80 m squares; no CI
+
+### Review (step 9)
+see review in PR #9 – [result, corrections if any]
+
+### Problems and corrections
+- None by us. The agent's own visual check failed (no internet in the preview); it added the offline message and reported the visual check as not done instead of claiming the map works.
+
+### Decisions we kept
+- which package to use for the map: "No new package" (agent asked, as required by CLAUDE.md)
+- merge: only the reviewer
+
+### Lessons learned
+- The rule "Ask before adding a new package" worked: the agent stopped once with two clear options instead of installing folium.
+- The agent cannot see the map itself without internet in its preview; a person has to open `output/accident_map.html` before the video.
+- The issue named the output path and the known number (21,480), so there were no other questions.
