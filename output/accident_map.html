@@ -30,22 +30,23 @@
     document.getElementById("map").innerHTML =
       "<p style='font: 16px Arial, sans-serif; padding: 20px'>" +
       "The map could not load. It needs internet for the map library " +
-      "(Leaflet) and the background map (OpenStreetMap).</p>";
+      "(Leaflet) and the background map (basemap.at).</p>";
     throw new Error("Leaflet or Leaflet.heat not loaded");
   }
 
-  // Background map
+  // Background map: basemap.at (works when the file is opened locally)
   var map = L.map("map").setView([47.0707, 15.4395], 13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  L.tileLayer("https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png", {
     maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors | " +
-      "Accidents: Statistics Austria (CC BY 4.0)"
+    attribution: "Background map: <a href=\"https://basemap.at\">basemap.at</a> (CC BY 4.0) | Accidents: Statistics Austria (CC BY 4.0)"
   }).addTo(map);
 
-  // Heatmap: one point per 80 m cell, weighted by its number of accidents
+  // Heatmap: one point per 80 m cell, weighted by its number of accidents.
+  // maxZoom: weights count in full from this zoom on (see HEAT_MAX_ZOOM).
   var points = JSON.parse(document.getElementById("accident-data").textContent);
   L.heatLayer(points, {
-    max: 15, radius: 12, blur: 15
+    max: 60, maxZoom: 13,
+    radius: 12, blur: 15
   }).addTo(map);
 
   // Info box in the top right corner

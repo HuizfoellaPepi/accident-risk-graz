@@ -11,7 +11,11 @@ add up to the known 21,480 accidents.
 No new Python package is used (team decision for issue 8): the HTML file
 loads the JavaScript map library Leaflet and its heatmap plugin
 Leaflet.heat from a CDN. The browser needs internet for these scripts and
-for the OpenStreetMap background tiles.
+for the background map.
+
+The background map is basemap.at (Austria's official basemap, CC BY 4.0).
+OpenStreetMap's own tile server blocks maps opened as a local file
+(403 "Access blocked"), basemap.at does not.
 
 Run from the project root:
     python src/accident_map.py
@@ -34,12 +38,26 @@ EXPECTED_TOTAL_ACCIDENTS = 21480
 CENTER_LAT, CENTER_LON = 47.0707, 15.4395
 START_ZOOM = 13
 
-# Heatmap look. A cell reaches full colour at this many accidents.
-# Most cells have 1-5 accidents and the busiest has 73, so a value in
-# between keeps both visible.
-HEAT_MAX = 15
+# Heatmap look (review of PR 9).
+# Leaflet.heat divides every weight by 2 for each zoom level below its
+# "maxZoom" option. Without that option it uses the map's maxZoom (19), so
+# at the start zoom 13 every weight was divided by 64 and nothing turned red.
+# With HEAT_MAX_ZOOM = START_ZOOM the weights count in full at the start view.
+# A spot turns red at about HEAT_MAX accidents (busiest 80 m cell: 73).
+HEAT_MAX = 60
+HEAT_MAX_ZOOM = START_ZOOM
 HEAT_RADIUS = 12  # pixels
 HEAT_BLUR = 15  # pixels
+
+# Background map: basemap.at, grey version (tile order z/y/x)
+TILE_URL = (
+    "https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/"
+    "{z}/{y}/{x}.png"
+)
+TILE_ATTRIBUTION = (
+    'Background map: <a href="https://basemap.at">basemap.at</a> (CC BY 4.0) | '
+    "Accidents: Statistics Austria (CC BY 4.0)"
+)
 
 # Pinned versions of the JavaScript libraries (loaded by the browser)
 LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -126,22 +144,23 @@ def build_html(points):
     document.getElementById("map").innerHTML =
       "<p style='font: 16px Arial, sans-serif; padding: 20px'>" +
       "The map could not load. It needs internet for the map library " +
-      "(Leaflet) and the background map (OpenStreetMap).</p>";
+      "(Leaflet) and the background map (basemap.at).</p>";
     throw new Error("Leaflet or Leaflet.heat not loaded");
   }}
 
-  // Background map
+  // Background map: basemap.at (works when the file is opened locally)
   var map = L.map("map").setView([{CENTER_LAT}, {CENTER_LON}], {START_ZOOM});
-  L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
+  L.tileLayer({json.dumps(TILE_URL)}, {{
     maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors | " +
-      "Accidents: Statistics Austria (CC BY 4.0)"
+    attribution: {json.dumps(TILE_ATTRIBUTION)}
   }}).addTo(map);
 
-  // Heatmap: one point per 80 m cell, weighted by its number of accidents
+  // Heatmap: one point per 80 m cell, weighted by its number of accidents.
+  // maxZoom: weights count in full from this zoom on (see HEAT_MAX_ZOOM).
   var points = JSON.parse(document.getElementById("accident-data").textContent);
   L.heatLayer(points, {{
-    max: {HEAT_MAX}, radius: {HEAT_RADIUS}, blur: {HEAT_BLUR}
+    max: {HEAT_MAX}, maxZoom: {HEAT_MAX_ZOOM},
+    radius: {HEAT_RADIUS}, blur: {HEAT_BLUR}
   }}).addTo(map);
 
   // Info box in the top right corner

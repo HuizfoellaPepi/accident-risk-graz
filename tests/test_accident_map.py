@@ -92,6 +92,47 @@ def test_info_box_shows_the_numbers(html):
     assert "21,480 accidents in 4,321 cells" in html
 
 
+# Review of PR 9: colours, background map and the 277 at Jakominiplatz
+
+
+def test_heatmap_has_max_and_max_zoom(html):
+    """Without maxZoom, Leaflet.heat divides weights by 64 at zoom 13 (all pale)."""
+    assert "max: 60, maxZoom: 13" in html
+    assert am.HEAT_MAX_ZOOM == am.START_ZOOM
+
+
+def test_top_cells_reach_full_colour(points):
+    """The busiest cells reach HEAT_MAX on their own, so they show red."""
+    weights = sorted((point[2] for point in points), reverse=True)
+    assert sum(w >= am.HEAT_MAX for w in weights) == 8
+
+
+def test_background_map_is_basemap_at(html):
+    """OpenStreetMap tiles are blocked (403) when the file is opened locally."""
+    assert "tile.openstreetmap.org" not in html
+    assert "mapsneu.wien.gv.at/basemap/bmapgrau" in html
+    assert "basemap.at</a> (CC BY 4.0)" in html
+    assert "Statistics Austria (CC BY 4.0)" in html
+
+
+def test_jakominiplatz_277_is_a_3x3_window_not_one_cell():
+    """The 277 in the Hotspots sheet = 3x3 cells (~240 m) around cell 18222."""
+    raw = pd.read_excel(la.RAW_FILE, sheet_name="Accidents")
+    per_cell = raw.groupby(["Row", "Col"])["Accidents"].sum()
+    centre = raw.loc[raw["Cell_ID"] == 18222, ["Row", "Col"]].iloc[0]
+    window = per_cell.loc[
+        (per_cell.index.get_level_values("Row").isin(range(centre.Row - 1, centre.Row + 2)))
+        & (per_cell.index.get_level_values("Col").isin(range(centre.Col - 1, centre.Col + 2)))
+    ]
+    assert window.sum() == 277
+    assert window.max() == 67  # the busiest single 80 m cell in that window
+
+    hotspots = pd.read_excel(la.RAW_FILE, sheet_name="Hotspots")
+    first = hotspots.iloc[0]
+    assert first["Hotspot"] == "Jakominiplatz / Jakoministraße"
+    assert first["Accidents (~120 m)"] == 277
+
+
 # The checks below make sure the built-in check stops the run on broken data.
 
 
